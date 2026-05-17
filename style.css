@@ -1,0 +1,328 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: linear-gradient(to bottom #f9fafb, #e5e7eb);
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 50px;
+}
+.calendar-container {
+  background-color: #fff;
+  padding: 25px;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 420px;
+  margin: 40px auto;
+  transition: all 0.2s ease;
+}
+
+h1 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 20px;
+}
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+}
+.day {
+  background-color: #e0e0e0;
+  height: 60px;
+  overflow: hidden; /* 많아질 때 넘치는 부분 숨김*/
+  padding: 10px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.day:hover {
+  background-color: #b3acaa;
+}
+.selected-date {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #555;
+}
+.day.active {
+  background-color: royalblue;
+  color: white;
+  transform: scale(1.05);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+.event-input {
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 16px;
+  padding: 10px;
+  margin-top: 20px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+}
+.add-button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  background-color: black;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+.add-button:hover {
+  /*살짝 투명하게 만들어서 클릭 효과를 줌*/
+  opacity: 0.8;
+}
+
+/*일정 텍스트 스타일*/
+.event-text {
+  margin-top: 5px;
+  padding: 5px;
+  background-color: #7ecaf6;
+  border-radius: 10px;
+  font-size: 10px;
+  white-space: nowrap; /* 일정이 길어질 때 한 줄로 표시 */
+  width: 90%; /* 일정 텍스트가 셀의 90% 너비를 차지하도록 설정 */
+  text-overflow: ellipsis; /* 일정이 길어질 때 ...으로 표시 */
+  overflow: hidden; /* 일정이 많아질 때 넘치는 부분 숨김 */
+}
+
+.day.active .event-text {
+  color: white;
+}
+day-number {
+  font-size: 12px;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.day {
+  border: 2px solid rgb(67, 32, 163);
+}
+
+/* 상단 헤더 */
+.header {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-bottom: 20px;
+}
+
+/* 월 이동 버튼 */
+.month-button {
+  border: none;
+
+  background-color: rgb(141, 141, 208);
+
+  color: white;
+
+  width: 40px;
+
+  height: 40px;
+
+  border-radius: 50%;
+
+  font-size: 18px;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+/* hover */
+.month-button:hover {
+  transform: scale(1.1);
+}
+
+/* 상세 일정 패널 */
+.event-panel {
+  margin-top: 20px;
+
+  padding: 15px;
+
+  background-color: #f3f4f6;
+
+  border-radius: 15px;
+}
+
+/* 이벤트 목록 */
+.event-list {
+  margin-top: 10px;
+}
+
+/* 이벤트 아이템 */
+.event-item {
+  background-color: white;
+
+  padding: 10px;
+
+  border-radius: 10px;
+
+  margin-bottom: 10px;
+
+  font-size: 14px;
+}
+
+/* 요일 이름 스타일 */
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  margin-bottom: 10px;
+  text-align: center;
+  font-weight: bold;
+  color: #666;
+}
+/* 이벤트 카드 */
+.event-item {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+}
+
+/* 삭제 버튼 */
+.delete-button {
+  border: none;
+
+  background-color: tomato;
+
+  color: white;
+
+  width: 25px;
+
+  height: 25px;
+
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+/* hover */
+.delete-button:hover {
+  transform: scale(1.1);
+}
+
+/* 빈칸 */
+.empty-day {
+  height: 70px;
+}
+/* 수정 버튼 */
+.edit-button {
+  border: none;
+
+  background-color: royalblue;
+
+  color: white;
+
+  padding: 5px 10px;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  margin-left: auto;
+
+  margin-right: 8px;
+
+  transition: all 0.2s ease;
+}
+
+/* hover */
+.edit-button:hover {
+  transform: scale(1.05);
+}
+/* 다크모드 버튼 */
+.theme-button {
+  width: 100%;
+
+  margin-bottom: 15px;
+
+  padding: 10px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background-color: black;
+
+  color: white;
+
+  cursor: pointer;
+
+  font-size: 18px;
+
+  transition: all 0.2s ease;
+}
+
+/* 다크모드 */
+body.dark {
+  background-color: #111827;
+}
+
+/* 카드 */
+body.dark .calendar-container {
+  background-color: #1f2937;
+
+  color: white;
+}
+
+/* 날짜칸 */
+body.dark .day {
+  background-color: #374151;
+
+  color: white;
+}
+
+/* 이벤트 패널 */
+body.dark .event-panel {
+  background-color: #374151;
+}
+
+/* 이벤트 카드 */
+body.dark .event-item {
+  background-color: #4b5563;
+
+  color: white;
+}
+
+/* 입력창 */
+body.dark .event-input {
+  background-color: #374151;
+
+  color: white;
+
+  border: 1px solid #555;
+}
+/* 일정 표시 점 */
+.event-dot {
+  width: 8px;
+
+  height: 8px;
+
+  background-color: rgb(23, 20, 166);
+
+  border-radius: 50%;
+
+  margin-top: 5px;
+}
+button:active {
+  transform: scale(0.95);
+}

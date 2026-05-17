@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>My Calendar App</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="calendar-container">
+      <div class="header">
+        <button class="month-button" id="prev-month">←</button>
+
+        <h1 class="month-title">May 2026</h1>
+
+        <button class="month-button" id="next-month">→</button>
+      </div>
+      <button class="theme-button">🌙</button>
+
+      <div class="weekdays">
+        <div>Sun</div>
+        <div>Mon</div>
+        <div>Tue</div>
+        <div>Wed</div>
+        <div>Thu</div>
+        <div>Fri</div>
+        <div>Sat</div>
+      </div>
+
+      <div class="calendar"></div>
+      <p class="selected-date">Today: -- | Selected Date: none</p>
+
+      <input type="text" class="event-input" placeholder="add a new event" />
+      <!--placeholder="add a new event" 는 입력전 흐리게 보이는 안내문구-->
+      <!--button 은 클릭버튼 생성입니다.-->
+      <button class="add-button">add event</button>
+
+      <div class="event-panel">
+        <h2>Events</h2>
+        <div class="event-list">no events scheduled</div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
